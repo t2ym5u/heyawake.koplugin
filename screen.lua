@@ -195,6 +195,15 @@ function HeyawakeScreen:onUndo()
     self:refreshActionBar()
 end
 
+-- Records (game-common's puzzle_stats.lua): nil until the player solves the
+-- puzzle. The time comes from the board's timer; a hint or the solution
+-- shown keeps it out of the records.
+function HeyawakeScreen:solveRecord()
+    local b = self.board
+    if b:isShowingSolution() or not b:isSolved() then return nil end
+    return { size = T("%1×%1", b.n), level = b.difficulty }
+end
+
 function HeyawakeScreen:isRoundOver()
     return self.board:isSolved()
 end
